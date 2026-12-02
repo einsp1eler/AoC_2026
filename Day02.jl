@@ -4,5 +4,6 @@ instructions = [getfield(Main, Symbol(i)) for i in "r" * readlines("Input/Day02.
 
 part1 = sum(add_score(instructions[i-1], instructions[i]) for i in 2:length(instructions))
 println(part1)
-part2 = length(instructions[2:end])*6 - 5
+set = Set(instructions)
+part2 = length(instructions[2:end])*6 - ndigits(sum(10^i * (w in set) for (i, w) in zip(0:4, reverse(instances(waypoints)))))
 println(part2)
